@@ -8,79 +8,60 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 </head>
-<body class="bg-gray-950 text-white font-[Open_Sans] min-h-screen">
+<body class="bg-crema text-negro-noche font-cuerpo min-h-screen dark:bg-negro-noche dark:text-crema">
 
-  <header class="max-w-4xl mx-auto px-6 pt-12 pb-6 border-b border-gray-800">
-    <h1 class="text-4xl font-extrabold font-[Montserrat]">Kit de Componentes</h1>
-    <p class="text-gray-400 mt-2">Rueda Nocturna &middot; Versi&oacute;n 0.1</p>
+  <header class="max-w-4xl mx-auto px-6 pt-12 pb-6 border-b border-gris-asfalto/20 dark:border-gris-asfalto/40">
+    <h1 class="text-4xl font-extrabold font-titulo text-marron-ruta dark:text-amarillo-farol">Kit de Componentes</h1>
+    <p class="text-gris-asfalto dark:text-crema/60 mt-2">Rueda Nocturna &middot; Versi&oacute;n 0.2 &middot; Colores de marca + Dark mode</p>
   </header>
 
   <main class="max-w-4xl mx-auto px-6 py-12 space-y-16">
 
     <!-- ===== BOTONES ===== -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold font-[Montserrat] border-b border-gray-800 pb-2">Botones</h2>
-      <p class="text-gray-400 text-sm">Reglas del kit: <code class="text-amber-400">rounded-lg</code>, escala de espaciado <code class="text-amber-400">px-6 py-2</code> / <code class="text-amber-400">px-8 py-3</code>, fuente <code class="text-amber-400">font-bold</code>.</p>
+      <h2 class="text-2xl font-bold font-titulo border-b border-gris-asfalto/20 dark:border-gris-asfalto/40 pb-2 text-marron-ruta dark:text-crema">Botones</h2>
+      <p class="text-gris-asfalto dark:text-crema/60 text-sm">Clases con <code class="text-terracota-pedal dark:text-amarillo-farol">@apply</code>: <code class="text-terracota-pedal dark:text-amarillo-farol">.btn-nocturna</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">.btn-nocturna-sec</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">.btn-nocturna-out</code>.</p>
 
       <div class="flex flex-wrap gap-4 items-center">
-        <!-- Principal -->
-        <button class="bg-amber-500 text-gray-950 font-bold px-8 py-3 rounded-lg
-                       hover:bg-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-gray-950
-                       transition-colors">
-          Principal
-        </button>
-        <!-- Secundario -->
-        <button class="bg-gray-700 text-white font-bold px-8 py-3 rounded-lg
-                       hover:bg-gray-600 focus:outline-none focus:ring-4 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-950
-                       transition-colors">
-          Secundario
-        </button>
-        <!-- Contorno -->
-        <button class="border-2 border-amber-500 text-amber-500 font-bold px-8 py-3 rounded-lg
-                       hover:bg-amber-500 hover:text-gray-950 focus:outline-none focus:ring-4 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-gray-950
-                       transition-colors">
-          Contorno
-        </button>
+        <button class="btn-nocturna">Principal</button>
+        <button class="btn-nocturna-sec">Secundario</button>
+        <button class="btn-nocturna-out">Contorno</button>
       </div>
     </section>
 
     <!-- ===== CARD ===== -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold font-[Montserrat] border-b border-gray-800 pb-2">Card</h2>
-      <p class="text-gray-400 text-sm">Reglas: <code class="text-amber-400">rounded-xl</code>, <code class="text-amber-400">border border-gray-800</code>, <code class="text-amber-400">shadow-lg</code>, <code class="text-amber-400">p-6</code>.</p>
+      <h2 class="text-2xl font-bold font-titulo border-b border-gris-asfalto/20 dark:border-gris-asfalto/40 pb-2 text-marron-ruta dark:text-crema">Card</h2>
+      <p class="text-gris-asfalto dark:text-crema/60 text-sm">Reglas: <code class="text-terracota-pedal dark:text-amarillo-farol">rounded-xl</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">border border-gris-asfalto/20</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">shadow-lg</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">p-6</code>.</p>
 
-      <article class="max-w-sm bg-gray-900 rounded-xl border border-gray-800 overflow-hidden
-                      shadow-lg hover:shadow-amber-500/20 hover:border-amber-500/50
+      <article class="max-w-sm bg-crema dark:bg-negro-noche rounded-xl border border-gris-asfalto/20 dark:border-gris-asfalto/30 overflow-hidden
+                      shadow-lg hover:shadow-terracota-pedal/20 dark:hover:shadow-amarillo-farol/20 hover:border-terracota-pedal/50 dark:hover:border-amarillo-farol/50
                       transition-shadow transition-[border-color] duration-300">
         <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&h=300&fit=crop"
              alt="Ciclistas en recorrido nocturno"
              class="w-full h-48 object-cover">
         <div class="p-6 space-y-4">
-          <span class="inline-block bg-green-900 text-green-300 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">
+          <span class="inline-block bg-green-800/20 text-green-700 dark:bg-green-900/40 dark:text-green-400 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">
             F&aacute;cil
           </span>
-          <h3 class="text-2xl font-bold font-[Montserrat]">Luces del Centro</h3>
+          <h3 class="text-2xl font-bold font-titulo text-marron-ruta dark:text-crema">Luces del Centro</h3>
           <dl class="grid grid-cols-3 gap-4 text-center">
             <div>
-              <dt class="text-xs text-gray-400 uppercase tracking-wide">Distancia</dt>
-              <dd class="text-lg font-semibold text-white">10 km</dd>
+              <dt class="text-xs text-gris-asfalto dark:text-crema/60 uppercase tracking-wide">Distancia</dt>
+              <dd class="text-lg font-semibold text-negro-noche dark:text-crema">10 km</dd>
             </div>
             <div>
-              <dt class="text-xs text-gray-400 uppercase tracking-wide">Duraci&oacute;n</dt>
-              <dd class="text-lg font-semibold text-white">2 h</dd>
+              <dt class="text-xs text-gris-asfalto dark:text-crema/60 uppercase tracking-wide">Duraci&oacute;n</dt>
+              <dd class="text-lg font-semibold text-negro-noche dark:text-crema">2 h</dd>
             </div>
             <div>
-              <dt class="text-xs text-gray-400 uppercase tracking-wide">Salida</dt>
-              <dd class="text-lg font-semibold text-white">Sede RL</dd>
+              <dt class="text-xs text-gris-asfalto dark:text-crema/60 uppercase tracking-wide">Salida</dt>
+              <dd class="text-lg font-semibold text-negro-noche dark:text-crema">Sede RL</dd>
             </div>
           </dl>
           <div class="flex items-center justify-between pt-2">
-            <p class="text-2xl font-extrabold text-amber-400">$55.000</p>
-            <button class="bg-amber-500 text-gray-950 font-bold px-6 py-2 rounded-lg
-                           hover:bg-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-gray-900
-                           transition-colors">
-              Reservar
-            </button>
+            <p class="text-2xl font-extrabold text-terracota-pedal dark:text-amarillo-farol">$55.000</p>
+            <button class="btn-nocturna text-sm px-5 py-2">Reservar</button>
           </div>
         </div>
       </article>
@@ -88,67 +69,67 @@
 
     <!-- ===== ALERTAS ===== -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold font-[Montserrat] border-b border-gray-800 pb-2">Alertas</h2>
-      <p class="text-gray-400 text-sm">Reglas: <code class="text-amber-400">rounded-lg</code>, <code class="text-amber-400">border-l-4</code>, <code class="text-amber-400">p-4</code>.</p>
+      <h2 class="text-2xl font-bold font-titulo border-b border-gris-asfalto/20 dark:border-gris-asfalto/40 pb-2 text-marron-ruta dark:text-crema">Alertas</h2>
+      <p class="text-gris-asfalto dark:text-crema/60 text-sm">Reglas: <code class="text-terracota-pedal dark:text-amarillo-farol">rounded-lg</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">border-l-4</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">p-4</code>.</p>
 
       <!-- Informacion -->
-      <div class="bg-blue-950/50 border-l-4 border-blue-500 rounded-lg p-4">
-        <p class="font-bold text-blue-300">Informaci&oacute;n</p>
-        <p class="text-blue-200 text-sm mt-1">Las rutas nocturnas salen todos los jueves, viernes y s&aacute;bados a las 7:30 p.&nbsp;m. desde la sede.</p>
+      <div class="bg-blue-50 dark:bg-blue-950/50 border-l-4 border-blue-500 rounded-lg p-4">
+        <p class="font-bold text-blue-700 dark:text-blue-300">Informaci&oacute;n</p>
+        <p class="text-blue-600 dark:text-blue-200 text-sm mt-1">Las rutas nocturnas salen todos los jueves, viernes y s&aacute;bados a las 7:30 p.&nbsp;m. desde la sede.</p>
       </div>
 
       <!-- Exito -->
-      <div role="alert" class="bg-green-950/50 border-l-4 border-green-500 rounded-lg p-4">
-        <p class="font-bold text-green-300">&iexcl;Inscripci&oacute;n exitosa!</p>
-        <p class="text-green-200 text-sm mt-1">Tu reserva para Luces del Centro est&aacute; confirmada. Revisa tu correo.</p>
+      <div role="alert" class="bg-green-50 dark:bg-green-950/50 border-l-4 border-green-500 rounded-lg p-4">
+        <p class="font-bold text-green-700 dark:text-green-300">&iexcl;Inscripci&oacute;n exitosa!</p>
+        <p class="text-green-600 dark:text-green-200 text-sm mt-1">Tu reserva para Luces del Centro est&aacute; confirmada. Revisa tu correo.</p>
       </div>
 
       <!-- Advertencia -->
-      <div class="bg-yellow-950/50 border-l-4 border-yellow-500 rounded-lg p-4">
-        <p class="font-bold text-yellow-300">Advertencia</p>
-        <p class="text-yellow-200 text-sm mt-1">Las rutas no salen en caso de lluvia. Consulta el clima antes de venir.</p>
+      <div class="bg-yellow-50 dark:bg-yellow-950/50 border-l-4 border-yellow-500 rounded-lg p-4">
+        <p class="font-bold text-yellow-700 dark:text-yellow-300">Advertencia</p>
+        <p class="text-yellow-600 dark:text-yellow-200 text-sm mt-1">Las rutas no salen en caso de lluvia. Consulta el clima antes de venir.</p>
       </div>
     </section>
 
     <!-- ===== INPUTS ===== -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold font-[Montserrat] border-b border-gray-800 pb-2">Campos de formulario</h2>
-      <p class="text-gray-400 text-sm">Reglas: <code class="text-amber-400">rounded-lg</code>, <code class="text-amber-400">border border-gray-700</code>, <code class="text-amber-400">px-4 py-3</code>, foco <code class="text-amber-400">ring-amber-500</code>.</p>
+      <h2 class="text-2xl font-bold font-titulo border-b border-gris-asfalto/20 dark:border-gris-asfalto/40 pb-2 text-marron-ruta dark:text-crema">Campos de formulario</h2>
+      <p class="text-gris-asfalto dark:text-crema/60 text-sm">Reglas: <code class="text-terracota-pedal dark:text-amarillo-farol">rounded-lg</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">border border-gris-asfalto/30</code>, <code class="text-terracota-pedal dark:text-amarillo-farol">px-4 py-3</code>, foco <code class="text-terracota-pedal dark:text-amarillo-farol">ring-amarillo-farol</code>.</p>
 
       <div class="max-w-md space-y-6">
         <!-- Correo -->
         <div class="space-y-1">
-          <label for="correo" class="block text-sm font-semibold text-gray-300">
+          <label for="correo" class="block text-sm font-semibold text-gris-asfalto dark:text-crema/80">
             Correo electr&oacute;nico
           </label>
           <input type="email" id="correo" name="correo"
                  placeholder="tu@correo.com"
-                 class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3
-                        placeholder:text-gray-500
-                        focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500
+                 class="w-full bg-white dark:bg-negro-noche border border-gris-asfalto/30 dark:border-gris-asfalto/50 text-negro-noche dark:text-crema rounded-lg px-4 py-3
+                        placeholder:text-gris-asfalto/50
+                        focus:outline-none focus:ring-2 focus:ring-amarillo-farol focus:border-amarillo-farol
                         transition-colors">
-          <p class="text-xs text-gray-500">Te enviaremos la confirmaci&oacute;n de tu reserva.</p>
+          <p class="text-xs text-gris-asfalto dark:text-crema/50">Te enviaremos la confirmaci&oacute;n de tu reserva.</p>
         </div>
 
         <!-- Celular -->
         <div class="space-y-1">
-          <label for="celular" class="block text-sm font-semibold text-gray-300">
+          <label for="celular" class="block text-sm font-semibold text-gris-asfalto dark:text-crema/80">
             Celular
           </label>
           <input type="tel" id="celular" name="celular"
                  placeholder="300 123 4567"
-                 class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3
-                        placeholder:text-gray-500
-                        focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500
+                 class="w-full bg-white dark:bg-negro-noche border border-gris-asfalto/30 dark:border-gris-asfalto/50 text-negro-noche dark:text-crema rounded-lg px-4 py-3
+                        placeholder:text-gris-asfalto/50
+                        focus:outline-none focus:ring-2 focus:ring-amarillo-farol focus:border-amarillo-farol
                         transition-colors">
-          <p class="text-xs text-gray-500">Solo para contactarte en caso de cambio de horario.</p>
+          <p class="text-xs text-gris-asfalto dark:text-crema/50">Solo para contactarte en caso de cambio de horario.</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="text-center text-gray-500 text-sm py-8 border-t border-gray-800 max-w-4xl mx-auto px-6">
+  <footer class="text-center text-gris-asfalto dark:text-crema/50 text-sm py-8 border-t border-gris-asfalto/20 dark:border-gris-asfalto/40 max-w-4xl mx-auto px-6">
     <p>&copy; 2026 Rueda Libre &middot; Rueda Nocturna. Medell&iacute;n, Colombia.</p>
   </footer>
 

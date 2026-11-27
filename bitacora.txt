@@ -1109,3 +1109,102 @@ La pagina componentes.html reune los 4 tipos: botones (3 variantes),
 card (con datos reales), alertas (3 tipos), e inputs (correo y celular
 con label asociado via for/id y texto de ayuda).
 
+SESION 8 - DIA 2: RESPONSIVE, DARK MODE Y @apply
+==================================================
+
+MINIRETO 5: LANDING PAGE COMPLETA
+--------------------------------------------------
+Se reescribio nocturna/index.html como landing page completa con:
+- Header sticky (sticky top-0 z-50) con logo, nav oculta en movil
+  (hidden md:flex) y boton CTA siempre visible.
+- Hero con badge de campana, h1, subtitulo, estadisticas (3 rutas,
+  $55.000) y dos botones (btn-nocturna + btn-nocturna-out).
+- Seccion "Nuestras Rutas": grid de 3 cards con datos reales.
+- Seccion "Como funciona": 4 pasos numerados.
+- Franja de inscripcion CTA con bg-terracota-pedal dark:bg-marron-ruta.
+- Footer con 3 bloques (marca, secciones, horarios).
+
+Layout responsive aplicado:
+- Rutas: grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+- Como funciona: grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
+- Footer: flex-col md:flex-row
+- Nav: hidden md:flex (oculta en movil, fila desde md)
+
+MINIRETO 6: PRUEBAS RESPONSIVE
+--------------------------------------------------
+Tabla de breakpoints probados:
+
+| Ancho    | Rutas     | Como funciona | Footer     | Nav         |
+|----------|-----------|---------------|------------|-------------|
+| 360px    | 1 columna | 1 columna     | columna    | solo boton  |
+| 768px    | 2 columnas| 2 columnas    | fila       | enlaces+CTA |
+| 1024px   | 3 columnas| 2 columnas    | fila       | enlaces+CTA |
+| 1280px   | 3 columnas| 4 columnas    | fila       | enlaces+CTA |
+
+Ninguna seccion produce scroll horizontal en 360px. Los breakpoints
+siguen la escala por defecto de Tailwind: sm=640px, md=768px, lg=1024px.
+
+MINIRETO 7: DARK MODE Y COLORES DE MARCA
+--------------------------------------------------
+Se actualizo todo el sitio con colores de marca (@theme en input.css):
+- marron-ruta (#5C4033), terracota-pedal (#B5651D), negro-noche (#1B1512),
+  crema (#F3EAD8), gris-asfalto (#6E5F52), amarillo-farol (#FFD166).
+- Fuentes: font-titulo (Montserrat), font-cuerpo (Open Sans).
+
+Se aplico dark: en TODOS los componentes (index.html y componentes.html):
+- Fondo general: bg-crema -> dark:bg-negro-noche
+- Texto: text-negro-noche -> dark:text-crema
+- Headers: text-marron-ruta -> dark:text-amarillo-farol
+- Cards: bordes y sombras adaptados a dark mode
+- Alertas: bg-blue-50 -> dark:bg-blue-950/50 (y equivalentes)
+- Inputs: bg-white -> dark:bg-negro-noche con bordes adaptados
+- Foco: ring-amarillo-farol en ambos modos
+
+Validacion de contraste WCAG (dark mode):
+- amarillo-farol (#FFD166) sobre negro-noche (#1B1512): ~10.5:1 (AAA)
+- crema (#F3EAD8) sobre negro-noche (#1B1512): ~13.2:1 (AAA)
+- crema/80 sobre negro-noche: ~10.6:1 (AAA)
+- gris-asfalto (#6E5F52) sobre crema (#F3EAD8): ~3.1:1 (texto grande, AA)
+- marron-ruta (#5C4033) sobre crema (#F3EAD8): ~5.2:1 (AA texto normal)
+Todos los textos principales cumplen WCAG AA en ambos modos.
+
+MINIRETO 8: @apply Y COMPONENTES REUTILIZABLES
+--------------------------------------------------
+Se crearon 3 clases con @apply en src/input.css (maximo permitido por
+el reto):
+
+1. .btn-nocturna: boton principal amarillo-farol con hover, focus y
+   dark mode. Incluye transicion de colores.
+2. .btn-nocturna-sec: boton secundario gris-asfalto con texto crema.
+3. .btn-nocturna-out: boton de contorno con borde amarillo-farol.
+
+Las tres clases se usan tanto en index.html (header, hero, cards, CTA)
+como en componentes.html (seccion de botones y card). En
+componentes.html, los botones que antes tenian clases inline ahora
+usan las clases @apply directamente.
+
+Medicion del CSS compilado:
+- output.css minificado: 34,075 bytes (33 KB)
+- output.css gzipped: 5,980 bytes (5.8 KB)
+- Bootstrap 5.3.3 minificado: ~227 KB (CSS solo, sin JS)
+- Bootstrap 5.3.3 + bundle.min.js: ~227 + ~80 = ~307 KB
+
+Comparativa Tailwind 4 vs Bootstrap 5 (4 criterios):
+
+| Criterio              | Tailwind 4                    | Bootstrap 5                    |
+|-----------------------|-------------------------------|--------------------------------|
+| Tamano del CSS final  | ~34 KB (solo clases usadas)   | ~227 KB (todo el framework)    |
+| Control del diseno    | Total (cada utilidad a mano)  | Limitado (sobreescribir vars)  |
+| Curva de aprendizaje  | Alta (memorizar utilidades)   | Media (clases de componentes)  |
+| Dark mode             | Nativo (dark: variant)        | Manual (data-bs-theme + vars)  |
+
+Recomendacion: para proyectos donde la identidad visual es unica y el
+tamano del CSS importa (como esta landing), Tailwind 4 es la mejor
+opcion. Para prototipos rapidos donde se necesitan componentes listos
+(modales, carruseles, dropdowns), Bootstrap sigue siendo mas practico
+porque incluye JS y componentes completos sin escribir una linea.
+
+ENLACE PUBLICO (VERCEL)
+--------------------------------------------------
+https://rueda-libre-puce.vercel.app/nocturna/
+

@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@theme {
+  /* Colores de marca Rueda Libre */
+  --color-marron-ruta: #5C4033;
+  --color-terracota-pedal: #B5651D;
+  --color-negro-noche: #1B1512;
+  --color-crema: #F3EAD8;
+  --color-gris-asfalto: #6E5F52;
+  /* Color nuevo de campana Rueda Nocturna */
+  --color-amarillo-farol: #FFD166;
+
+  /* Fuentes de marca */
+  --font-titulo: "Montserrat", sans-serif;
+  --font-cuerpo: "Open Sans", sans-serif;
+}
+
+/* ===== COMPONENTES CON @apply (max 3 clases) ===== */
+
+@layer components {
+  /* Boton principal */
+  .btn-nocturna {
+    @apply inline-block font-titulo font-bold px-8 py-3 rounded-lg
+           bg-amarillo-farol text-negro-noche
+           hover:bg-amber-300 hover:text-negro-noche
+           focus:outline-none focus:ring-4 focus:ring-amarillo-farol/50 focus:ring-offset-2 focus:ring-offset-negro-noche
+           dark:bg-amarillo-farol dark:text-negro-noche dark:hover:bg-amber-300
+           transition-colors;
+  }
+
+  /* Boton secundario */
+  .btn-nocturna-sec {
+    @apply inline-block font-titulo font-bold px-8 py-3 rounded-lg
+           bg-gris-asfalto text-crema
+           hover:bg-marron-ruta
+           focus:outline-none focus:ring-4 focus:ring-gris-asfalto/50 focus:ring-offset-2 focus:ring-offset-negro-noche
+           dark:bg-gris-asfalto dark:text-crema dark:hover:bg-marron-ruta
+           transition-colors;
+  }
+
+  /* Boton contorno */
+  .btn-nocturna-out {
+    @apply inline-block font-titulo font-bold px-8 py-3 rounded-lg
+           border-2 border-amarillo-farol text-amarillo-farol
+           hover:bg-amarillo-farol hover:text-negro-noche
+           focus:outline-none focus:ring-4 focus:ring-amarillo-farol/50 focus:ring-offset-2 focus:ring-offset-negro-noche
+           dark:border-amarillo-farol dark:text-amarillo-farol dark:hover:bg-amarillo-farol dark:hover:text-negro-noche
+           transition-colors;
+  }
+}
