@@ -1,0 +1,13 @@
+{
+  "name": "rueda-nocturna",
+  "version": "1.0.0",
+  "description": "Landing page Rueda Nocturna - Tailwind CSS",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i src/input.css -o src/output.css --watch",
+    "build": "npx @tailwindcss/cli -i src/input.css -o src/output.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/cli": "^4.0.0"
+  }
+}

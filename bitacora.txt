@@ -1021,3 +1021,91 @@ grep sobre todo el HTML).
 ENLACE PÚBLICO DE LA VERSIÓN v3.0 (GITHUB PAGES)
 --------------------------------------------------
 https://dnloropo.github.io/rueda-libre/
+
+==================================================
+SEMANA 3 - RUEDA NOCTURNA (TAILWIND CSS)
+==================================================
+
+SESION 7 - DIA 1: INTRODUCCION A TAILWIND CSS
+==================================================
+
+MINIRETO 1: COMPARACION BOOTSTRAP vs TAILWIND (BOTON)
+--------------------------------------------------
+
+Con Bootstrap (Semana 2):
+  <a href="#" class="btn btn-warning btn-lg">Inscribete</a>
+  - Bootstrap trae la clase .btn predefinida con padding, bordes,
+    tipografia y hover incluidos. Solo eliges la variante de color.
+  - Framework de COMPONENTES: las decisiones de diseno ya estan tomadas.
+
+Con Tailwind (Semana 3):
+  <a href="#" class="inline-block bg-amber-500 text-gray-950 font-bold
+     text-lg px-8 py-3 rounded-lg hover:bg-amber-400 focus:outline-none
+     focus:ring-4 focus:ring-amber-500">Inscribete</a>
+  - Cada utilidad controla UNA propiedad CSS. Tu decides todo:
+    el color exacto, el padding, el radio, el hover, el foco.
+  - Framework UTILITY-FIRST: tu construyes el componente pieza a pieza.
+
+Diferencia clave:
+  Bootstrap = componentes listos (rapido, uniforme, menos control).
+  Tailwind = utilidades atomicas (mas control, diseno unico, mas clases).
+
+MINIRETO 2: VERIFICACION DE GENERACION DE CLASES
+--------------------------------------------------
+Despues de compilar con la CLI (@tailwindcss/cli v4.3.5):
+
+- Busque "bg-amber-500" en output.css: SI aparece (la uso en botones).
+- Busque "bg-pink-500" en output.css: NO aparece (no la uso en ningun HTML).
+
+Esto ocurre porque Tailwind escanea los archivos fuente (.html) y genera
+SOLO el CSS de las clases que encuentra. Las clases que no se usan no
+se incluyen en el archivo de salida. Por eso output.css pesa solo 18 KB
+en vez de los cientos de KB del CSS completo de Bootstrap.
+
+MINIRETO 3: CARDS DE RUTAS NOCTURNAS
+--------------------------------------------------
+Se construyeron las tres cards de rutas (Luces del Centro, Miradores de
+la Ciudad, Luna en Las Palmas) con la misma estructura de clases base.
+Solo cambian los datos y el color de la etiqueta de nivel:
+  - Facil: bg-green-900 text-green-300
+  - Medio: bg-yellow-900 text-yellow-300
+  - Dificil: bg-red-900 text-red-300
+El nivel se indica por color Y por texto (accesibilidad).
+Hover en la card: shadow-amber-500/20 y border-amber-500/50
+(sombra y borde cambian, el contenido no se mueve).
+
+MINIRETO 4: REGLAS DEL KIT DE COMPONENTES
+--------------------------------------------------
+Reglas de consistencia aplicadas en TODOS los componentes:
+
+1. Bordes redondeados:
+   - Componentes grandes (cards): rounded-xl
+   - Componentes medianos (botones, alertas, inputs): rounded-lg
+   - Etiquetas pequenas: rounded-full
+
+2. Escala de espaciado:
+   - Contenido interno de cards: p-6
+   - Alertas: p-4
+   - Botones grandes: px-8 py-3
+   - Botones normales: px-6 py-2
+   - Inputs: px-4 py-3
+
+3. Colores del sistema:
+   - Fondo general: gray-950
+   - Fondo de componentes: gray-900
+   - Acento principal: amber-500 / amber-400 (hover)
+   - Texto principal: white
+   - Texto secundario: gray-400
+   - Bordes: gray-800 / gray-700
+
+4. Tipografia:
+   - Titulos: font-[Montserrat] font-bold/font-extrabold
+   - Cuerpo: font-[Open_Sans]
+   - Etiquetas: text-xs uppercase tracking-wide font-bold
+
+5. Foco: ring-4 ring-amber-500 ring-offset-2 (todos los interactivos)
+
+La pagina componentes.html reune los 4 tipos: botones (3 variantes),
+card (con datos reales), alertas (3 tipos), e inputs (correo y celular
+con label asociado via for/id y texto de ayuda).
+
